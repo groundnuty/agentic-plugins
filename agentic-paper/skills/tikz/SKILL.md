@@ -1,7 +1,7 @@
 ---
 name: tikz
 description: Invoke BEFORE writing, drafting, or creating any TikZ figure — Step 0 loads the prevention rules (PREVENTION.md) and the canonical snippet library, because safe TikZ written once beats TikZ repaired twice. Also the repair path for figures that already exist — use /agentic-paper:tikz when labels overlap arrows, text sits on boxes, arrows cross each other, or a compile warning needs triage. Applies mathematical gap calculations and Bézier depth formulas — no eyeballing.
-allowed-tools: Bash(pdflatex*), Bash(grep*), Bash(ls*), Bash(file*), Bash(wc*), Read, Edit, Write, Glob
+allowed-tools: Bash(pdflatex *), Bash(grep *), Bash(ls *), Bash(file *), Bash(wc *), Read, Edit, Write, Glob
 argument-hint: [path/to/file.tex]
 ---
 

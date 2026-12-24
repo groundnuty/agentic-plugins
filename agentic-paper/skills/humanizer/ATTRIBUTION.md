@@ -48,6 +48,10 @@ ranking/simultaneity fix exists in no earlier tag.
 
 ## Bumping the pin
 
+**Do not go to v4.0.0 or later.** v4.0.0 removed the no-fabrication rule on purpose ("The skill no longer
+forbids adding facts"), which a paper cannot accept. v3.1.0 keeps it but also cuts text about how something
+was "assembled or sourced", which can be methods text. Checked 2026-12-24, up to v5.0.2.
+
 `v3.0.0` is a **tag**, and `git clone --branch` cannot check out a SHA — so the pin is only as
 strong as upstream's tag. To bump: re-clone at the new tag, replace all three files wholesale,
 update the version in this file, and re-run the suite. Do not hand-merge: byte-identity is the

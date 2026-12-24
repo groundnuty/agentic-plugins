@@ -3,7 +3,7 @@ name: proofread
 description: Proofreading pass over manuscript `.tex`, `.qmd` or `.md` files. Checks grammar, typos, overflow, terminology consistency, and academic writing quality; writes a report of proposed fixes without editing the manuscript. Use when user says "proofread", "check for typos", "look for grammar issues", "copy-edit this", "any writing errors?", or before submitting a paper.
 argument-hint: "[filename or 'all']"
 allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
-disallowed-tools: ["Edit", "MultiEdit"]
+disallowed-tools: ["Edit", "NotebookEdit"]
 ---
 
 <!-- Adapted from pedrohcgs/claude-code-my-workflow (MIT), https://github.com/pedrohcgs/claude-code-my-workflow -->
@@ -50,7 +50,7 @@ Run the mandatory proofreading protocol on paper/manuscript files. This produces
 
 ## The full protocol: propose → approve → apply
 
-This skill is the **propose** step and deliberately stops there. A proofreading pass writes only its report and proposes every change in it for the user to approve: this skill disallows `Edit` and `MultiEdit`, and `Write` — here and in the `agentic-paper:proofreader` agent — is for the report alone, never for a source file. Never change manuscript prose without showing the proposed change first.
+This skill is the **propose** step and deliberately stops there. A proofreading pass writes only its report and proposes every change in it for the user to approve: this skill disallows `Edit` and `NotebookEdit`, and `Write` — here and in the `agentic-paper:proofreader` agent — is for the report alone, never for a source file. Never change manuscript prose without showing the proposed change first.
 
 **Approve.** The user reads the report and accepts all of it, accepts selectively, or asks for modifications. Nothing is written until they say so. Silence is not approval.
 

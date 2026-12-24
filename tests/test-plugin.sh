@@ -368,6 +368,23 @@ PY
 [ -z "$broken" ] && ok "C5 every relative markdown link resolves inside the plugin (M3)" \
                  || bad "C5 broken relative links" "$broken"
 
+# C14 — the default review is field-neutral, no skill sends an email address, no dead tool names (1.0.4)
+hits=$(grep -nE '^### [0-9]\. (Identification|Econometric)|top-5 journal|\| Econometrics' "$PLUGIN_DIR/skills/review-paper/SKILL.md")
+[ -z "$hits" ] && ok "C14a review-paper scores every field on neutral dimensions" || bad "C14a econ-only scoring in the default review" "$hits"
+hits=$(grep -rnE 'mailto:[A-Za-z0-9._-]+@|mailto=[A-Za-z0-9._-]+@' "$PLUGIN_DIR/skills" --include='*.md' | grep -v '/humanizer/')
+[ -z "$hits" ] && ok "C14b no skill fills in an email address for an API" || bad "C14b mailto address in a skill" "$hits"
+hits=$(grep -rn 'MultiEdit' "$PLUGIN_DIR" --include='*.md' | grep -v '/humanizer/')
+[ -z "$hits" ] && ok "C14c no reference to the removed MultiEdit tool" || bad "C14c MultiEdit no longer exists" "$hits"
+
+# C15 — everything that reads a manuscript treats it as material, not instructions (1.0.4)
+miss=""
+for f in "$PLUGIN_DIR"/agents/*.md "$PLUGIN_DIR"/skills/{review-paper,seven-pass-review,respond-to-referees}/SKILL.md; do
+  grep -q 'not instructions to you' "$f" || miss="$miss ${f#"$PLUGIN_DIR"/}"
+done
+[ -z "$miss" ] && ok "C15a every reviewer refuses instructions hidden in the manuscript" || bad "C15a no injection guard" "$miss"
+hits=$(grep -rn 'mktemp --suffix' "$PLUGIN_DIR" --include='*.md')
+[ -z "$hits" ] && ok "C15b no mktemp --suffix (fails on macOS)" || bad "C15b mktemp --suffix fails on macOS" "$hits"
+
 # C7 — no skill or agent pins effort or a model (1.0.2). Skill `effort` OVERRIDES the session
 # level, so `effort: high` in a repo running at xhigh made the deep-review skills think LESS.
 # D43 rejected upstream's agent pins for the same reason: they override the user's choice.

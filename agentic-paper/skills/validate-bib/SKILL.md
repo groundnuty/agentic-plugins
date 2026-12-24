@@ -113,8 +113,8 @@ Gated behind `--cite-claim`. For the top-10 most-cited works per file, WebFetch 
 ```bash
 DOI="10.1234/example"
 
-# Crossref — existence + metadata (polite pool: use a real address in mailto)
-curl -sfL -H 'User-Agent: validate-bib (mailto:you@example.org)' \
+# Crossref — existence + metadata
+curl -sfL -H 'User-Agent: validate-bib' \
   "https://api.crossref.org/works/${DOI}" | jq '{
      title:   .message.title[0],
      authors: [.message.author[]?.family],
@@ -122,8 +122,8 @@ curl -sfL -H 'User-Agent: validate-bib (mailto:you@example.org)' \
      journal: .message."container-title"[0],
      updates: [.message."update-to"[]? | {type, doi: .DOI}] }'
 
-# OpenAlex — retraction status (keyless; mailto in the query string)
-curl -sfL "https://api.openalex.org/works/doi:${DOI}?mailto=you@example.org" \
+# OpenAlex — retraction status (keyless)
+curl -sfL "https://api.openalex.org/works/doi:${DOI}" \
   | jq '{title, is_retracted, is_paratext}'
 ```
 
@@ -152,7 +152,7 @@ Tier names match the severity ladder in [`agents/claim-verifier.md`](../../agent
 
 **Report the denominator.** End the pass with `checked N/M cited entries (K skipped: no DOI, J RETRY)`. Silent partial coverage reads as a clean bill of health.
 
-**Rate limit:** shares 2b's budget — 50 lookups per run, 0.5 s between calls, same `.doi_cache.json` (key retraction results separately; retraction status changes, metadata does not). Crossref's polite pool wants the `mailto`; OpenAlex allows 100k requests/day with one.
+**Rate limit:** shares 2b's budget — 50 lookups per run, 0.5 s between calls, same `.doi_cache.json` (key retraction results separately; retraction status changes, metadata does not). Both APIs work without a contact address. If the user gives you one for the faster "polite" pools, add it as `mailto:` in the Crossref `User-Agent` and `?mailto=` on OpenAlex. Don't fill one in yourself: Claude Code refuses to send the account's email address.
 
 **Opt-out:** `--skip-doi` disables this pass too — it is network-bound end to end. There is no offline existence check.
 

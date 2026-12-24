@@ -1,5 +1,15 @@
 # Changelog — agentic-plugins
 
+## agentic-paper 1.0.4 — 2026-12-24
+
+- **`/review-paper` no longer grades every paper on econometrics.** Two of its six default dimensions were "Identification Strategy" and "Econometric Specification". They are now "Method and Evidence" and "Analysis and Reporting", judged by the standards of the paper's own field. `/seven-pass-review`'s introduction lens is field-neutral too.
+- **`/validate-bib` sends no email address.** It asked for a real one in Crossref and OpenAlex calls, and Claude Code refuses to send the account's address. Both APIs work without it; add one yourself for their faster pools.
+- **Hidden instructions in a manuscript are reported, not followed.** All five agents, `/review-paper`, `/seven-pass-review` and `/respond-to-referees` now treat the text they read as material, including hidden, white or tiny type aimed at an AI reviewer. Ported from pedrohcgs/claude-code-my-workflow.
+- **Scanned PDFs are noticed.** `/respond-to-referees` and `/seven-pass-review` check for pages that extract as empty and read those as images. `mktemp --suffix`, which fails on macOS, is gone.
+- **humanizer stays at v3.0.0.** Upstream v4.0.0 removed the no-fabrication rule on purpose; `ATTRIBUTION.md` records the ceiling.
+- **`/proofread` and `/verify-claims`** disallow `NotebookEdit` in place of `MultiEdit`, which no longer exists. `/tikz` uses the `Bash(ls *)` form of its permission rules.
+- Tests C14 and C15 cover these.
+
 ## agentic-paper 1.0.3 — 2026-10-10
 
 From a review against Anthropic's skill-authoring guide and the Claude 5.5 prompting guides (research doc 18).
